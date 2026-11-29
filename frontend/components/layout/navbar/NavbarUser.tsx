@@ -51,14 +51,18 @@ export default function NavbarUser({
         }`}
       >
         <div
-          className={`h-11 animate-pulse rounded-xl bg-border ${
-            mobile ? "min-w-0 flex-1" : "h-10 w-20"
+          className={`h-11 animate-pulse rounded-xl ${
+            mobile
+              ? "min-w-0 flex-1 bg-border"
+              : "h-10 w-20 bg-white/20"
           }`}
         />
 
         <div
-          className={`h-11 animate-pulse rounded-xl bg-border ${
-            mobile ? "min-w-0 flex-1" : "h-10 w-24"
+          className={`h-11 animate-pulse rounded-xl ${
+            mobile
+              ? "min-w-0 flex-1 bg-border"
+              : "h-10 w-24 bg-white/20"
           }`}
         />
       </div>
@@ -79,7 +83,7 @@ export default function NavbarUser({
           className={
             mobile
               ? "h-11 min-w-0 flex-1 rounded-xl border-border bg-card text-navy hover:border-primary/30 hover:bg-green-soft hover:text-primary"
-              : "h-10 px-3 text-navy"
+              : "h-10 px-3 text-white hover:bg-white/10 hover:text-white"
           }
         >
           <LogIn className="size-4" />
@@ -92,7 +96,7 @@ export default function NavbarUser({
           className={
             mobile
               ? "h-11 min-w-0 flex-1 rounded-xl"
-              : "h-10 px-4"
+              : "h-10 bg-white px-4 text-primary-dark shadow-sm hover:bg-white/90"
           }
         >
           ثبت‌نام
@@ -126,11 +130,15 @@ export default function NavbarUser({
     <DropdownMenu>
       <DropdownMenuTrigger
         className={`
-          flex h-11 items-center gap-2 rounded-xl border border-border
-          bg-card px-2.5 text-navy transition-colors
-          hover:border-primary/30 hover:bg-green-soft
+          flex h-11 items-center gap-2 rounded-xl border
+          px-2.5 transition-colors
           focus-visible:outline-none focus-visible:ring-2
-          focus-visible:ring-ring
+          focus-visible:ring-white/60
+          ${
+            mobile
+              ? "border-border bg-card text-navy hover:border-primary/30 hover:bg-green-soft"
+              : "border-white/20 bg-white/10 text-white hover:border-white/40 hover:bg-white/15"
+          }
           ${mobile ? "w-full justify-between" : ""}
         `}
       >
@@ -145,17 +153,32 @@ export default function NavbarUser({
               className="size-8 shrink-0 rounded-lg object-cover"
             />
           ) : (
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-green-soft text-xs font-bold text-primary">
+            <div
+              className={`
+                flex size-8 shrink-0 items-center justify-center
+                rounded-lg text-xs font-bold
+                ${
+                  mobile
+                    ? "bg-green-soft text-primary"
+                    : "bg-white/15 text-white"
+                }
+              `}
+            >
               {initials}
             </div>
           )}
 
-          <span className="max-w-36 truncate text-sm font-medium">
-            {fullName}
-          </span>
+<span>{user.first_name}</span>
+<span className="hidden xl:inline">
+  {" "}{user.last_name}
+</span>
         </div>
 
-        <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+        <ChevronDown
+          className={`size-4 shrink-0 ${
+            mobile ? "text-muted-foreground" : "text-white/70"
+          }`}
+        />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent

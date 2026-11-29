@@ -71,7 +71,7 @@ export default function NavbarMobile() {
               variant="ghost"
               size="icon-lg"
               aria-label="باز کردن منو"
-              className="text-navy"
+              className="text-white hover:bg-white/10 hover:text-white"
             >
               <Menu className="size-5" />
             </Button>
@@ -83,12 +83,12 @@ export default function NavbarMobile() {
           dir="rtl"
           className="flex w-[min(88vw,22rem)] flex-col gap-0"
         >
-          <SheetHeader className="border-b border-border px-5 py-5 text-right">
-            <SheetTitle className="text-lg font-bold text-navy">
+          <SheetHeader className="bg-primary px-5 py-5 text-right">
+            <SheetTitle className="text-lg font-bold text-white">
               ادیبان
             </SheetTitle>
 
-            <SheetDescription>
+            <SheetDescription className="text-white/75">
               دسترسی سریع به بخش‌های مختلف مدرسه
             </SheetDescription>
           </SheetHeader>
@@ -122,8 +122,8 @@ export default function NavbarMobile() {
                           focus-visible:text-primary
                           ${
                             isActive
-                              ? "bg-green-soft text-primary"
-                              : "text-navy hover:bg-muted hover:text-primary"
+                              ? "bg-primary text-white shadow-sm"
+                              : "text-navy hover:bg-green-soft hover:text-primary"
                           }
                         `}
                       >
@@ -148,8 +148,8 @@ export default function NavbarMobile() {
                       focus-visible:text-primary
                       ${
                         isLabActive
-                          ? "bg-green-soft text-primary"
-                          : "text-navy hover:bg-muted hover:text-primary"
+                          ? "bg-primary text-white shadow-sm"
+                          : "text-navy hover:bg-green-soft hover:text-primary"
                       }
                     `}
                   >
@@ -164,7 +164,7 @@ export default function NavbarMobile() {
                   </button>
 
                   {isLabOpen && (
-                    <ul className="mt-1 flex flex-col gap-1 border-r-2 border-primary/20 pr-3">
+                    <ul className="mt-1 flex flex-col gap-1 border-r-2 border-primary/30 pr-3">
                       {NAV_LAB_LINKS.map((link) => {
                         const isActive = isLinkActive(link.href);
 
@@ -185,7 +185,7 @@ export default function NavbarMobile() {
                                 ${
                                   isActive
                                     ? "bg-green-soft font-medium text-primary"
-                                    : "text-muted-foreground hover:bg-muted hover:text-primary"
+                                    : "text-muted-foreground hover:bg-green-soft hover:text-primary"
                                 }
                               `}
                             >

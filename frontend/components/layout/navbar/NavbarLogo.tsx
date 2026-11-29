@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -8,7 +9,6 @@ export default function NavbarLogo() {
       className="flex shrink-0 items-center gap-3"
       aria-label="صفحه اصلی ادیبان"
     >
-
       <Image
         src="/logo.jpg"
         alt="لوگوی مدرسه ادیبان"
@@ -18,7 +18,7 @@ export default function NavbarLogo() {
         className="size-12 rounded-lg object-contain"
       />
 
-      <span className="text-xl font-bold tracking-tight text-navy">
+      <span className="text-xl font-bold tracking-tight text-white">
         ادیبان
       </span>
     </Link>

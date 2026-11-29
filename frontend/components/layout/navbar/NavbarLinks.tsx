@@ -43,8 +43,8 @@ export default function NavbarLinks() {
                   transition-colors duration-200
                   ${
                     isActive
-                      ? "bg-green-soft text-primary"
-                      : "text-navy hover:bg-muted hover:text-primary"
+                      ? "bg-white text-primary-dark shadow-sm"
+                      : "text-white/90 hover:bg-white/10 hover:text-white"
                   }
                 `}
               >
@@ -64,10 +64,11 @@ export default function NavbarLinks() {
                 flex items-center gap-1 rounded-lg px-3 py-2
                 text-sm font-medium transition-colors duration-200
                 focus-visible:outline-none
+                focus-visible:ring-2 focus-visible:ring-white/60
                 ${
                   isLabActive
-                    ? "bg-green-soft text-primary"
-                    : "text-navy hover:bg-muted hover:text-primary"
+                    ? "bg-white text-primary-dark shadow-sm"
+                    : "text-white/90 hover:bg-white/10 hover:text-white"
                 }
               `}
             >

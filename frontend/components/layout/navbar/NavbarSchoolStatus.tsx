@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -43,25 +44,29 @@ export function SchoolStatus() {
 
   const isOpen = schoolStatus?.is_open;
 
-return (
-  <div
-    role="status"
-    aria-live="polite"
-    className="flex items-center gap-2 rounded-xl bg-background px-3 py-2 text-sm font-medium"
-  >
-    <span
-      className={`size-2 rounded-full ${
-        schoolStatus === null
-          ? "bg-muted-foreground"
-          : isOpen
-            ? "bg-primary"
-            : "bg-destructive"
-      }`}
-    />
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="
+        flex items-center gap-2 rounded-xl
+        border border-white/10 bg-white/10
+        px-3 py-2 text-sm font-medium
+      "
+    >
+      <span
+        className={`size-2 rounded-full ${
+          schoolStatus === null
+            ? "bg-white/50"
+            : isOpen
+              ? "bg-emerald-300"
+              : "bg-red-300"
+        }`}
+      />
 
-    <span className="text-foreground">
-      {schoolStatus === null ? "نامشخص" : isOpen ? "باز" : "بسته"}
-    </span>
-  </div>
-);
+      <span className="text-white">
+        {schoolStatus === null ? "نامشخص" : isOpen ? "باز" : "بسته"}
+      </span>
+    </div>
+  );
 }
