@@ -1,9 +1,8 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import type { HeroSlideData } from "./hero_data";
+import type { HeroSlide as HeroSlideData } from "@/types/hero";
 
 interface HeroSlideProps {
   slide: HeroSlideData;
@@ -39,26 +38,29 @@ export default function HeroSlide({ slide }: HeroSlideProps) {
           {/* دکمه‌های هدایت */}
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href={slide.primaryAction.href}
+              href={slide.primary_actions.href}
               className={buttonVariants({
                 size: "lg",
                 className: "bg-primary hover:bg-primary-hover",
               })}
             >
-              {slide.primaryAction.label}
+              {slide.primary_actions.label}
             </Link>
 
-            <Link
-              href={slide.secondaryAction.href}
-              className={buttonVariants({
-                size: "lg",
-                variant: "outline",
-                className:
-                  "border-white/80 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-primary-dark",
-              })}
-            >
-              {slide.secondaryAction.label}
-            </Link>
+            {slide.secondary_action.label &&
+              slide.secondary_action.href && (
+                <Link
+                  href={slide.secondary_action.href}
+                  className={buttonVariants({
+                    size: "lg",
+                    variant: "outline",
+                    className:
+                      "border-white/80 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-primary-dark",
+                  })}
+                >
+                  {slide.secondary_action.label}
+                </Link>
+              )}
           </div>
         </div>
       </div>

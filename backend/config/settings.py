@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     "apps.notifications.apps.NotificationsConfig",
     "apps.admin_panel.apps.AdminPanelConfig",
     "apps.school_status.apps.SchoolStatusConfig",
+    "apps.hero.apps.HeroConfig",
 ]
 
 

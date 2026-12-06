@@ -2,23 +2,65 @@
 "use client";
 
 import Autoplay from "embla-carousel-autoplay";
-import { useEffect, useMemo, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   Carousel,
-  CarouselApi,
+  type CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
 
+import { getHeroSlides } from "@/services/hero_services";
+import type { HeroSlide as HeroSlideData } from "@/types/hero";
+
 import HeroSlide from "./HeroSlide";
-import { heroSlides } from "./hero_data";
+import HeroSliderSkeleton from "./HeroSliderSkeleton";
 
 export default function HeroSlider() {
   const [api, setApi] = useState<CarouselApi>();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slides, setSlides] = useState<HeroSlideData[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+
+  const isMounted = useRef(false);
+
+  // دریافت اسلایدها از بک‌اند
+  const loadSlides = useCallback(async () => {
+    setIsLoading(true);
+    setHasError(false);
+
+    try {
+      const data = await getHeroSlides();
+
+      if (isMounted.current) {
+        setSlides(data);
+      }
+    } catch (error) {
+      console.error("Failed to load hero slides:", error);
+
+      if (isMounted.current) {
+        setHasError(true);
+      }
+    } finally {
+      if (isMounted.current) {
+        setIsLoading(false);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    isMounted.current = true;
+    loadSlides();
+
+    return () => {
+      isMounted.current = false;
+    };
+  }, [loadSlides]);
 
   // ساخت نمونه Autoplay با فاصله زمانی ۱۰ ثانیه
   const autoplay = useMemo(
@@ -49,6 +91,36 @@ export default function HeroSlider() {
     };
   }, [api]);
 
+  // وضعیت بارگذاری
+  if (isLoading) {
+    return <HeroSliderSkeleton />;
+  }
+
+  // وضعیت خطا
+  if (hasError) {
+    return (
+      <div className="flex h-105 flex-col items-center justify-center gap-4 rounded-b-2xl bg-muted px-6 text-center sm:h-120 lg:h-130">
+        <p className="text-sm font-medium text-foreground sm:text-base">
+          دریافت اطلاعات با مشکل مواجه شد.
+        </p>
+
+        <button
+          type="button"
+          onClick={loadSlides}
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+        >
+          <RefreshCw className="size-4" />
+          تلاش مجدد
+        </button>
+      </div>
+    );
+  }
+
+  // در صورت نبود اسلاید فعال، هیرو نمایش داده نمی‌شود
+  if (slides.length === 0) {
+    return null;
+  }
+
   return (
     <Carousel
       dir="rtl"
@@ -61,7 +133,7 @@ export default function HeroSlider() {
       className="w-full"
     >
       <CarouselContent className="ml-0">
-        {heroSlides.map((slide) => (
+        {slides.map((slide) => (
           <CarouselItem key={slide.id} className="pl-0">
             <HeroSlide slide={slide} />
           </CarouselItem>
@@ -71,12 +143,12 @@ export default function HeroSlider() {
       {/* دکمه‌های جابه‌جایی */}
       <CarouselPrevious
         aria-label="تصویر قبلی"
-        className="right-4 left-auto border-white/30 bg-black/25 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white hover:text-primary-dark sm:right-6"
+        className="right-4 left-auto border-white/30 bg-black/25 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-primary hover:text-white sm:right-6"
       />
 
       <CarouselNext
         aria-label="تصویر بعدی"
-        className="left-4 right-auto border-white/30 bg-black/25 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white hover:text-primary-dark sm:left-6"
+        className="left-4 right-auto border-white/30 bg-black/25 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-primary hover:text-white sm:left-6"
       />
 
       {/* انتخاب مستقیم تصویر */}
@@ -85,7 +157,7 @@ export default function HeroSlider() {
         aria-label="انتخاب تصویر"
         className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2"
       >
-        {heroSlides.map((slide, index) => (
+        {slides.map((slide, index) => (
           <button
             key={slide.id}
             type="button"

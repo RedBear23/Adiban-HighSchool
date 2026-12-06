@@ -37,6 +37,10 @@ urlpatterns = [
         "api/school-status/",
         include("apps.school_status.urls"),
     ),
+    path(
+        "api/hero/",
+        include("apps.hero.urls")
+    ),
 ]
 
 
