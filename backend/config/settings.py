@@ -70,6 +70,7 @@ INSTALLED_APPS = [
     "apps.admin_panel.apps.AdminPanelConfig",
     "apps.school_status.apps.SchoolStatusConfig",
     "apps.hero.apps.HeroConfig",
+    "apps.classroom.apps.ClassroomConfig",
 ]
 
 
