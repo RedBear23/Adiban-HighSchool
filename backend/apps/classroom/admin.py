@@ -1,6 +1,9 @@
 
+import jdatetime
+
 from django.contrib import admin
 from django.db.models import Count
+from django.utils import timezone
 
 from .models import Classroom, ClassroomEnrollment
 
@@ -9,14 +12,15 @@ class ClassroomEnrollmentInline(admin.TabularInline):
     model = ClassroomEnrollment
 
     extra = 0
+
     fields = (
         "student",
-        "enrolled_at",
+        "jalali_enrolled_at",
     )
 
     readonly_fields = (
         "student",
-        "enrolled_at",
+        "jalali_enrolled_at",
     )
 
     can_delete = False
@@ -30,6 +34,17 @@ class ClassroomEnrollmentInline(admin.TabularInline):
     def has_delete_permission(self, request, obj=None):
         return False
 
+    @admin.display(description="تاریخ ثبت‌نام")
+    def jalali_enrolled_at(self, obj):
+        if not obj.enrolled_at:
+            return "—"
+
+        value = timezone.localtime(obj.enrolled_at)
+
+        return jdatetime.datetime.fromgregorian(
+            datetime=value
+        ).strftime("%Y/%m/%d - %H:%M")
+
 
 @admin.register(Classroom)
 class ClassroomAdmin(admin.ModelAdmin):
@@ -39,7 +54,7 @@ class ClassroomAdmin(admin.ModelAdmin):
         "field_display",
         "academic_year",
         "students_count",
-        "created_at",
+        "jalali_created_at",
     )
 
     list_filter = (
@@ -77,13 +92,24 @@ class ClassroomAdmin(admin.ModelAdmin):
     def students_count(self, obj):
         return obj.students_total
 
+    @admin.display(description="تاریخ ایجاد")
+    def jalali_created_at(self, obj):
+        if not obj.created_at:
+            return "—"
+
+        value = timezone.localtime(obj.created_at)
+
+        return jdatetime.datetime.fromgregorian(
+            datetime=value
+        ).strftime("%Y/%m/%d - %H:%M")
+
 
 @admin.register(ClassroomEnrollment)
 class ClassroomEnrollmentAdmin(admin.ModelAdmin):
     list_display = (
         "student",
         "classroom",
-        "enrolled_at",
+        "jalali_enrolled_at",
     )
 
     list_filter = (
@@ -105,7 +131,7 @@ class ClassroomEnrollmentAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = (
-        "enrolled_at",
+        "jalali_enrolled_at",
     )
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
@@ -122,3 +148,14 @@ class ClassroomEnrollmentAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+    @admin.display(description="تاریخ ثبت‌نام")
+    def jalali_enrolled_at(self, obj):
+        if not obj.enrolled_at:
+            return "—"
+
+        value = timezone.localtime(obj.enrolled_at)
+
+        return jdatetime.datetime.fromgregorian(
+            datetime=value
+        ).strftime("%Y/%m/%d - %H:%M")

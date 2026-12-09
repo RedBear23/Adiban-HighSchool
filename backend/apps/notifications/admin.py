@@ -1,4 +1,8 @@
+
+import jdatetime
+
 from django.contrib import admin
+from django.utils import timezone
 
 from .models import Notification
 
@@ -11,7 +15,7 @@ class NotificationAdmin(admin.ModelAdmin):
         "recipient",
         "notification_type",
         "is_read",
-        "created_at",
+        "jalali_created_at",
     )
 
     list_filter = (
@@ -29,7 +33,7 @@ class NotificationAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = (
-        "created_at",
+        "jalali_created_at",
     )
 
     ordering = (
@@ -39,3 +43,14 @@ class NotificationAdmin(admin.ModelAdmin):
     list_select_related = (
         "recipient",
     )
+
+    @admin.display(description="تاریخ ایجاد")
+    def jalali_created_at(self, obj):
+        if not obj.created_at:
+            return "—"
+
+        value = timezone.localtime(obj.created_at)
+
+        return jdatetime.datetime.fromgregorian(
+            datetime=value
+        ).strftime("%Y/%m/%d - %H:%M")

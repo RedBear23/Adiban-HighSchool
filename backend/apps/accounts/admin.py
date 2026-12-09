@@ -1,5 +1,8 @@
+
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+
+import jdatetime
 
 from .models import User
 
@@ -33,6 +36,11 @@ class UserAdmin(BaseUserAdmin):
     )
 
     ordering = ("-date_joined",)
+
+    readonly_fields = (
+        "last_login_jalali",
+        "date_joined_jalali",
+    )
 
     fieldsets = (
         (
@@ -79,8 +87,8 @@ class UserAdmin(BaseUserAdmin):
             "تاریخ‌ها",
             {
                 "fields": (
-                    "last_login",
-                    "date_joined",
+                    "last_login_jalali",
+                    "date_joined_jalali",
                 )
             },
         ),
@@ -106,3 +114,21 @@ class UserAdmin(BaseUserAdmin):
             },
         ),
     )
+
+    @admin.display(description="آخرین ورود")
+    def last_login_jalali(self, obj):
+        if not obj.last_login:
+            return "—"
+
+        return jdatetime.datetime.fromgregorian(
+            datetime=obj.last_login
+        ).strftime("%Y/%m/%d - %H:%M")
+
+    @admin.display(description="تاریخ عضویت")
+    def date_joined_jalali(self, obj):
+        if not obj.date_joined:
+            return "—"
+
+        return jdatetime.datetime.fromgregorian(
+            datetime=obj.date_joined
+        ).strftime("%Y/%m/%d - %H:%M")

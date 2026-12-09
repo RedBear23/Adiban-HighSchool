@@ -1,4 +1,8 @@
+
+import jdatetime
+
 from django.contrib import admin
+from django.utils import timezone
 
 from .models import News
 
@@ -8,7 +12,7 @@ class NewsAdmin(admin.ModelAdmin):
     list_display = (
         "title",
         "author",
-        "date",
+        "jalali_date",
         "time",
     )
 
@@ -26,7 +30,7 @@ class NewsAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = (
-        "date",
+        "jalali_date",
         "time",
     )
 
@@ -42,3 +46,12 @@ class NewsAdmin(admin.ModelAdmin):
         "-date",
         "-time",
     )
+
+    @admin.display(description="تاریخ")
+    def jalali_date(self, obj):
+        if not obj.date:
+            return "—"
+
+        return jdatetime.date.fromgregorian(
+            date=obj.date
+        ).strftime("%Y/%m/%d")
